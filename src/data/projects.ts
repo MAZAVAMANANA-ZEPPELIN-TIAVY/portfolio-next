@@ -255,9 +255,11 @@ export function categorySlug(category: string) {
 /** Textes de la page /projets. */
 export const projectsPage = {
   badge: "Réalisations",
-  title: "Des solutions web conçues pour des besoins concrets",
+  // Espaces insécables : « A à Z » ne se coupe jamais en fin de ligne.
+  title: "Des applications web conçues de A à Z",
+  // Seule mention du cadre « projets personnels » sur cette page (les cartes n'affichent que l'année).
   description:
-    "Applications de gestion, commerce en ligne, tourisme, location automobile et éducation : chaque projet associe une interface moderne, une expérience responsive et une logique métier adaptée.",
+    "Projets personnels de gestion, de commerce en ligne, de tourisme, de location automobile et d’éducation : chaque projet associe une interface moderne, une expérience responsive et une logique métier adaptée.",
   stats: {
     projects: "projets réalisés",
     categories: "domaines couverts",
