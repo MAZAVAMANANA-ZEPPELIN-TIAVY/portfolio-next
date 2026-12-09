@@ -39,7 +39,7 @@ export type SocialLink = {
 
 export const socials: SocialLink[] = [
   { name: "Facebook", icon: "facebook", href: "https://www.facebook.com/zeppelin.tiavy" },
-  { name: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/in/zeppelin-tiavy" },
+  { name: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/in/zepp%C3%A9lin-tiavy-mazavamanana/" },
   { name: "GitHub", icon: "github", href: "https://github.com/MAZAVAMANANA-ZEPPELIN-TIAVY" },
 ];
 
