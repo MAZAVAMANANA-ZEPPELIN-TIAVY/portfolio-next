@@ -10,8 +10,9 @@ export const site = {
   location: "Antsiranana, Madagascar",
   country: "Madagascar",
   availability: "Ouvert aux opportunités",
+  /** Description du site : accueil, description par défaut (page 404) et JSON-LD `Person`. Moins de 160 caractères. */
   description:
-    "Développeur web full-stack à Madagascar, je conçois des sites et applications web modernes avec React, Laravel, Tailwind CSS et MySQL.",
+    "Développeur web full-stack basé à Antsiranana (Madagascar), je conçois des applications web avec Laravel, React et Next.js. Voir mes projets et mon CV.",
 } as const;
 
 /** Numéro de téléphone et WhatsApp (format international, sans « + » ni espaces). Seul endroit où il est défini. */
@@ -61,8 +62,7 @@ export const navItems: NavItem[] = [
 export const seo = {
   home: {
     title: "Zeppélin Tiavy | Développeur web full-stack Laravel & React",
-    description:
-      "Développeur web full-stack basé à Antsiranana (Madagascar), je conçois des applications web avec Laravel, React et Next.js. Voir mes projets et mon CV.",
+    description: site.description,
   },
   cv: {
     title: "Curriculum vitæ",
