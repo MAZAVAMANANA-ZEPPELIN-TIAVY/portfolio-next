@@ -10,11 +10,14 @@ const socialImageSize = { width: 1200, height: 630 };
 async function getPhotoDataUrl() {
   "use cache";
   cacheLife("max");
-  const photo = await readFile(join(process.cwd(), "public/images/couverture/ZeppelinTiavy.jpg"));
+  const photo = await readFile(join(process.cwd(), "public/images/couverture/zeppelin-tiavy-partage.jpg"));
   return `data:image/jpeg;base64,${photo.toString("base64")}`;
 }
 
-/** Image de partage (Open Graph / Twitter) générée au build avec la photo ZeppelinTiavy.jpg (Q5). */
+/**
+ * Image de partage (Open Graph / Twitter) générée au build avec la photo du hero,
+ * recadrée en carré sur le visage (zeppelin-tiavy-partage.jpg, 760×760).
+ */
 export async function renderSocialImage() {
   const photoSrc = await getPhotoDataUrl();
 

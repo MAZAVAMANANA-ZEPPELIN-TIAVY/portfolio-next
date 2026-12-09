@@ -11,10 +11,10 @@ export const hero = {
   stackText:
     "React, Laravel, Tailwind CSS et MySQL pour construire des solutions rapides, lisibles et évolutives.",
   photo: {
-    src: "/images/couverture/zepdev.jpg",
+    src: "/images/couverture/zeppelin-tiavy.jpg",
     alt: "Zeppélin Tiavy, développeur web",
-    width: 1496,
-    height: 1645,
+    width: 1086,
+    height: 1448,
   },
   photoCaptionName: "MAZAVAMANANA Zeppélin Tiavy",
   photoCaptionTitle: "Développeur web full-stack",
