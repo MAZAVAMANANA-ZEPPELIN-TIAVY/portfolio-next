@@ -14,6 +14,21 @@ export function CvAnchorNav({ sections }: CvAnchorNavProps) {
   const [activeId, setActiveId] = useState<string | null>(null);
   // Après un clic, on garde la section cliquée le temps du défilement (sections côte à côte sur desktop).
   const lockedUntil = useRef(0);
+  const listRef = useRef<HTMLUListElement>(null);
+
+  // Barre plus large que l'écran (mobile) : centre horizontalement l'entrée active pour qu'elle reste visible.
+  // scrollTo sur la liste seulement (scrollIntoView ferait aussi défiler la page et gênerait le saut d'ancre).
+  useEffect(() => {
+    const list = listRef.current;
+    const link = activeId ? list?.querySelector<HTMLElement>(`a[href="#${activeId}"]`) : null;
+    if (!list || !link || list.scrollWidth <= list.clientWidth) return;
+
+    const listBox = list.getBoundingClientRect();
+    const linkBox = link.getBoundingClientRect();
+    const left = list.scrollLeft + linkBox.left - listBox.left - (list.clientWidth - linkBox.width) / 2;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    list.scrollTo({ left, behavior: reduceMotion ? "auto" : "smooth" });
+  }, [activeId]);
 
   useEffect(() => {
     let frame = 0;
@@ -52,7 +67,8 @@ export function CvAnchorNav({ sections }: CvAnchorNavProps) {
       aria-label="Sections du CV"
       className="sticky top-20 z-40 -mx-4 mb-8 border-y border-slate-200/80 bg-white/90 px-4 py-3 backdrop-blur-xl sm:mx-0 sm:rounded-full sm:border sm:px-2 sm:py-2 sm:shadow-sm"
     >
-      <ul className="flex gap-2 overflow-x-auto [scrollbar-width:none] sm:justify-center">
+      {/* justify-center-safe : centré quand tout tient, aligné à gauche s'il déborde (sinon le début est inaccessible). */}
+      <ul ref={listRef} className="flex gap-2 overflow-x-auto [scrollbar-width:none] sm:justify-center-safe">
         {sections.map(({ id, title }) => {
           const active = id === activeId;
           return (
