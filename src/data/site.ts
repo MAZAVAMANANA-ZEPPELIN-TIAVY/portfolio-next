@@ -55,20 +55,24 @@ export const navItems: NavItem[] = [
 ];
 
 /**
- * D17 — Titres courts (modèle « Titre | Zeppélin Tiavy ») et descriptions des pages.
- * Les pages projet utilisent le titre et la description courte du projet.
+ * D17 — Titres courts (modèle « Titre | Zeppélin Tiavy ») et descriptions des pages (moins de 160 caractères).
+ * L'accueil a un titre complet, sans modèle. Les pages projet utilisent le titre et la description courte du projet.
  */
 export const seo = {
-  home: { description: site.description },
+  home: {
+    title: "Zeppélin Tiavy | Développeur web full-stack Laravel & React",
+    description:
+      "Développeur web full-stack basé à Antsiranana (Madagascar), je conçois des applications web avec Laravel, React et Next.js. Voir mes projets et mon CV.",
+  },
   cv: {
     title: "Curriculum vitæ",
     description:
-      "Parcours, expériences, compétences et langues de Zeppélin Tiavy, développeur web full-stack à Antsiranana, Madagascar.",
+      "CV de Zeppélin Tiavy, développeur web full-stack à Antsiranana : formation, stage, projets personnels, compétences (Laravel, React, Next.js) et CV en PDF.",
   },
   projects: {
     title: "Projets",
     description:
-      "Applications de gestion, commerce en ligne, tourisme, location automobile et éducation : les réalisations web de Zeppélin Tiavy.",
+      "Projets personnels de Zeppélin Tiavy : applications web de gestion, e-commerce, tourisme, location automobile et éducation, conçues de A à Z.",
   },
   contact: {
     title: "Contact",
@@ -76,6 +80,11 @@ export const seo = {
       "Contacter Zeppélin Tiavy, développeur web full-stack, pour une opportunité professionnelle, une collaboration ou une question : formulaire, email ou WhatsApp.",
   },
   notFound: { title: "Page introuvable" },
+} as const;
+
+/** Technologies affichées sur l'image de partage (Open Graph / Twitter), distinctes de celles du footer. */
+export const shareImage = {
+  techs: ["Laravel", "React", "Next.js", "MySQL"],
 } as const;
 
 /** Page 404 du site (D14). */

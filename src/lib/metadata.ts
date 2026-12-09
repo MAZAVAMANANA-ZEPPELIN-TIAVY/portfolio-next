@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { site } from "@/data/site";
+import { seo, site } from "@/data/site";
 
 type PageMetadataOptions = {
-  /** Titre court : le modèle du layout ajoute « | Zeppélin Tiavy ». Absent = titre par défaut du site. */
+  /** Titre court : le modèle du layout ajoute « | Zeppélin Tiavy ». Absent = titre de l'accueil (seo.home.title). */
   title?: string;
   description: string;
   /** Chemin de la page, pour l'URL canonique et og:url (résolus avec metadataBase = siteUrl). */
@@ -21,7 +21,7 @@ const socialImage = {
 
 /** D17 — Metadata d'une page : titre, description, canonical, Open Graph et Twitter Card. */
 export function pageMetadata({ title, description, path }: PageMetadataOptions): Metadata {
-  const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.jobTitle}`;
+  const fullTitle = title ? `${title} | ${site.name}` : seo.home.title;
   return {
     ...(title ? { title } : {}),
     description,

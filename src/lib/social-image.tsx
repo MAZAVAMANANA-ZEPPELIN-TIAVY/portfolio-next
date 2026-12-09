@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { cacheLife } from "next/cache";
 import { ImageResponse } from "next/og";
-import { footer, site } from "@/data/site";
+import { shareImage, site } from "@/data/site";
 
 const socialImageSize = { width: 1200, height: 630 };
 
@@ -61,7 +61,7 @@ export async function renderSocialImage() {
             {site.name}
           </div>
           <div style={{ marginTop: 18, fontSize: 38, color: "#67e8f9" }}>{site.jobTitle}</div>
-          <div style={{ marginTop: 36, fontSize: 26, color: "#cbd5e1" }}>{footer.techs.join(" • ")}</div>
+          <div style={{ marginTop: 36, fontSize: 26, color: "#cbd5e1" }}>{shareImage.techs.join(" • ")}</div>
           <div style={{ marginTop: 12, fontSize: 26, color: "#94a3b8" }}>{site.location}</div>
         </div>
 

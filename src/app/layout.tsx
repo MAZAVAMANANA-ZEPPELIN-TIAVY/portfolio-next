@@ -3,7 +3,7 @@ import { Instrument_Sans } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { NavigationProgress } from "@/components/NavigationProgress";
-import { site, siteUrl } from "@/data/site";
+import { seo, site, siteUrl } from "@/data/site";
 import "./globals.css";
 
 const instrumentSans = Instrument_Sans({
@@ -16,7 +16,8 @@ const instrumentSans = Instrument_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${site.name} | ${site.jobTitle}`,
+    // Titre complet de l'accueil (la seule page sans titre court).
+    default: seo.home.title,
     template: `%s | ${site.name}`,
   },
   description: site.description,
