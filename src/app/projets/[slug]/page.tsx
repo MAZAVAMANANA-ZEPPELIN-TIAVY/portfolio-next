@@ -29,7 +29,7 @@ export default async function ProjectPage({ params }: PageProps<"/projets/[slug]
   const { previous, next } = getAdjacentProjects(project.slug);
   const imageCount = project.images.length;
   const info = [
-    { label: projectDetail.info.client, value: project.client },
+    { label: projectDetail.info.projectType, value: project.projectType },
     { label: projectDetail.info.year, value: formatProjectYear(project.period) },
     { label: projectDetail.info.role, value: project.role },
     {

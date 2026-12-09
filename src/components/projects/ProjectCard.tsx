@@ -35,7 +35,7 @@ export function ProjectCard({ project, className = "", style }: ProjectCardProps
 
         <div className="absolute bottom-5 left-5 right-5">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent-soft">
-            {project.client} • {formatProjectYear(project.period)}
+            {project.projectType} • {formatProjectYear(project.period)}
           </p>
           <h2 className="mt-2 text-2xl font-black text-white">{project.title}</h2>
         </div>

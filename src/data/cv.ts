@@ -44,8 +44,6 @@ export type TimelineEntry = {
   description?: string;
   /** Liste à puces affichée sous la description. */
   points?: string[];
-  /** Lien interne affiché sous la description (page d'un projet). */
-  link?: { href: string; label: string };
 };
 
 export const education: CvSection & { entries: TimelineEntry[] } = {
@@ -77,23 +75,13 @@ export const education: CvSection & { entries: TimelineEntry[] } = {
   ],
 };
 
-/** Projets de la page Projets, générés depuis projects.ts : un projet ajouté apparaît automatiquement. */
-const projectEntries: TimelineEntry[] = projectsByDate.map((project) => ({
-  title: project.title,
-  period: formatProjectPeriod(project.period),
-  place: project.category,
-  description: project.shortDescription,
-  link: { href: `/projets/${project.slug}`, label: projectsPage.viewProject },
-}));
-
+/** Seule expérience professionnelle : les projets sont des projets personnels (section suivante). */
 export const experience: CvSection & { entries: TimelineEntry[] } = {
   id: "experience",
   icon: "briefcase",
   title: "Expérience",
   subtitle: "Expérience professionnelle",
-  // Du plus récent au plus ancien : les projets (tous postérieurs au stage), puis le stage de 2024.
   entries: [
-    ...projectEntries,
     {
       title: "Développeur web (stagiaire)",
       period: "Août 2024 – Décembre 2024",
@@ -106,6 +94,16 @@ export const experience: CvSection & { entries: TimelineEntry[] } = {
   ],
 };
 
+/** Projet présenté sur le site, avec sa page détail. */
+export type SiteProjectEntry = {
+  title: string;
+  period: string;
+  category: string;
+  description: string;
+  stack: string[];
+  href: string;
+};
+
 /** Projet du CV PDF sans page détail sur le site. */
 export type OtherProject = {
   title: string;
@@ -114,19 +112,40 @@ export type OtherProject = {
   description?: string;
 };
 
-export const otherProjects: CvSection & { items: OtherProject[] } = {
-  id: "autres-projets",
+/** Projets personnels (comme dans le CV PDF) : ceux de la page Projets, puis les autres. */
+export const personalProjects: CvSection & {
+  viewProject: string;
+  siteProjects: { title: string; items: SiteProjectEntry[] };
+  otherProjects: { title: string; items: OtherProject[] };
+} = {
+  id: "projets-personnels",
   icon: "folderOpen",
-  title: "Autres projets",
-  subtitle: "Projets personnels",
-  // Ordre et contenu du CV PDF, du plus récent au plus ancien.
-  items: [
-    { title: "TransColis", year: "2026", stack: ["Laravel", "React"], description: "Gestion de messagerie" },
-    { title: "Gestion d’hôpital", year: "2023", stack: ["HTML", "CSS", "PHP", "JavaScript", "WampServer"] },
-    { title: "Chat en temps réel", year: "2023", stack: ["HTML", "CSS", "PHP", "JavaScript", "WampServer"] },
-    { title: "Notes scolaires", year: "2022", stack: ["HTML", "CSS", "PHP", "WampServer"] },
-    { title: "Gestion des inscriptions", year: "2022", stack: ["JDBC (Java)", "MongoDB", "NetBeans"] },
-  ],
+  title: "Projets personnels",
+  subtitle: "Projets conçus et développés de ma propre initiative",
+  viewProject: projectsPage.viewProject,
+  siteProjects: {
+    title: "Présentés sur ce site",
+    // Générés depuis projects.ts, du plus récent au plus ancien : un projet ajouté apparaît automatiquement.
+    items: projectsByDate.map((project) => ({
+      title: project.title,
+      period: formatProjectPeriod(project.period),
+      category: project.category,
+      description: project.shortDescription,
+      stack: project.stack,
+      href: `/projets/${project.slug}`,
+    })),
+  },
+  otherProjects: {
+    title: "Autres projets",
+    // Ordre et contenu du CV PDF, du plus récent au plus ancien.
+    items: [
+      { title: "TransColis", year: "2026", stack: ["Laravel", "React"], description: "Gestion de messagerie" },
+      { title: "Gestion d’hôpital", year: "2023", stack: ["HTML", "CSS", "PHP", "JavaScript", "WampServer"] },
+      { title: "Chat en temps réel", year: "2023", stack: ["HTML", "CSS", "PHP", "JavaScript", "WampServer"] },
+      { title: "Notes scolaires", year: "2022", stack: ["HTML", "CSS", "PHP", "WampServer"] },
+      { title: "Gestion des inscriptions", year: "2022", stack: ["JDBC (Java)", "MongoDB", "NetBeans"] },
+    ],
+  },
 };
 
 /** Badge de compétence : avec icône de marque (badge blanc) ou texte seul (badge gris). */
@@ -235,7 +254,7 @@ export const qualities: CvSection & { items: string[] } = {
 export const cvSections: CvSection[] = [
   education,
   experience,
-  otherProjects,
+  personalProjects,
   skills,
   languages,
   hobbies,

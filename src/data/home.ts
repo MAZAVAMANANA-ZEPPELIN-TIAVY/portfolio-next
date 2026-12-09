@@ -22,9 +22,9 @@ export const hero = {
   devicesBadge: "Mobile • Tablette • Desktop",
 } as const;
 
-/** Bande de stats sous le hero ; la 1re valeur est calculée (nb de projets réels + « + »). */
+/** Bande de stats sous le hero ; la 1re valeur est calculée (nb de projets aboutis + « + »). */
 export const stats = {
-  realizedLabel: "projets réels réalisés",
+  realizedLabel: "projets personnels réalisés",
   others: [
     { value: "Full-stack", label: "frontend, backend et base de données" },
     { value: "Madagascar", label: "Basé à Antsiranana" },

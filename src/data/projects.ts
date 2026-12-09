@@ -8,13 +8,14 @@ export type Project = {
   slug: string;
   title: string;
   category: string;
-  /** Seule date à maintenir : année affichée, libellé et tri de la section Expérience du CV en sont déduits. */
+  /** Seule date à maintenir : année affichée, libellé et tri de la section Projets personnels du CV en sont déduits. */
   period: ProjectPeriod;
-  client: string;
+  /** Cadre du projet (« Projet personnel ») : ne jamais y mettre un client fictif. */
+  projectType: string;
   role: string;
   status: string;
   featured: boolean;
-  /** Projet de démonstration (badge « Démonstration »), absent = projet réel (Q6). */
+  /** Projet de démonstration (badge « Démonstration »), absent = projet abouti (Q6). */
   isDemo?: boolean;
   shortDescription: string;
   description: string;
@@ -32,14 +33,14 @@ export const projects: Project[] = [
     title: "ObayaMadaTour",
     category: "Site touristique",
     period: { start: "2026-02" },
-    client: "ObayaMadaTour",
+    projectType: "Projet personnel",
     role: "Conception et développement",
     status: "Projet réalisé",
     featured: true,
     shortDescription:
       "Un site touristique immersif pour présenter les destinations, circuits et services de voyage de manière claire et attractive.",
     description:
-      "Site touristique moderne conçu pour mettre en valeur les destinations, les circuits, les offres et les services d’ObayaMadaTour. Le design a été pensé pour inspirer confiance, faciliter la découverte des offres et offrir une navigation fluide sur mobile comme sur ordinateur.",
+      "Site touristique moderne conçu pour mettre en valeur des destinations, des circuits, des offres et des services de voyage. Le design a été pensé pour inspirer confiance, faciliter la découverte des offres et offrir une navigation fluide sur mobile comme sur ordinateur.",
     image: "/images/projets/obayaMada/c1.webp",
     stack: ["Laravel", "React", "Tailwind CSS"],
     highlights: [
@@ -61,14 +62,14 @@ export const projects: Project[] = [
     title: "MaBoutique",
     category: "E-commerce",
     period: { start: "2026-03", end: "2026-04" },
-    client: "Boutique de téléphones",
+    projectType: "Projet personnel",
     role: "Conception et développement full-stack",
     status: "Projet réalisé",
     featured: true,
     shortDescription:
       "Une application de vente de téléphones avec catalogue, recherche, panier, réservation client et suivi du stock.",
     description:
-      "MaBoutique est une application de commerce électronique conçue pour une boutique de téléphones. Elle permet aux visiteurs de consulter les appareils disponibles, rechercher un produit, afficher ses détails, constituer un panier et envoyer une réservation. L’interface met également en avant la disponibilité et le niveau de stock de chaque téléphone.",
+      "MaBoutique est une application de commerce électronique dédiée à la vente de téléphones. Elle permet aux visiteurs de consulter les appareils disponibles, rechercher un produit, afficher ses détails, constituer un panier et envoyer une réservation. L’interface met également en avant la disponibilité et le niveau de stock de chaque téléphone.",
     image: "/images/projets/maboutique/c1.webp",
     stack: ["Laravel", "React", "Tailwind CSS", "MySQL"],
     highlights: [
@@ -89,14 +90,14 @@ export const projects: Project[] = [
     title: "AutoLoc",
     category: "Location de voitures",
     period: { start: "2026-05" },
-    client: "AutoLoc Nosy Be",
+    projectType: "Projet personnel",
     role: "Conception et développement full-stack",
     status: "Projet réalisé",
     featured: true,
     shortDescription:
       "Une plateforme moderne de location de voitures permettant de découvrir les véhicules disponibles et de préparer une réservation.",
     description:
-      "AutoLoc est une plateforme de location de voitures destinée aux clients de Nosy Be. Le site présente les véhicules disponibles, leurs catégories et leurs tarifs, tout en mettant en avant la fiabilité du service. Un parcours clair permet au visiteur de consulter l’offre, demander des informations et préparer rapidement sa réservation.",
+      "AutoLoc est une plateforme de location de voitures. Le site présente les véhicules disponibles, leurs catégories et leurs tarifs, tout en mettant en avant la fiabilité du service. Un parcours clair permet au visiteur de consulter l’offre, demander des informations et préparer rapidement sa réservation.",
     image: "/images/projets/autoloc/c1.webp",
     stack: ["Laravel", "Inertia", "React", "Tailwind CSS", "MySQL"],
     highlights: [
@@ -117,14 +118,14 @@ export const projects: Project[] = [
     title: "ERP scolaire A.P.E.",
     category: "Plateforme éducative",
     period: { start: "2026-06", end: "2026-07" },
-    client: "Lycée privé A.P.E.",
+    projectType: "Projet personnel",
     role: "Architecture et développement full-stack",
     status: "Projet réalisé",
     featured: true,
     shortDescription:
       "Une plateforme de gestion scolaire centralisant les élèves, le suivi pédagogique, les présences et l’administration.",
     description:
-      "L’ERP scolaire A.P.E. est une plateforme conçue pour moderniser la gestion du lycée privé A.P.E. Elle centralise les principales opérations administratives et pédagogiques : dossiers des élèves, classes, notes, présences, enseignants, statistiques et accès sécurisés selon les profils utilisateurs.",
+      "L’ERP scolaire A.P.E. est une plateforme conçue pour moderniser la gestion d’un lycée privé. Elle centralise les principales opérations administratives et pédagogiques : dossiers des élèves, classes, notes, présences, enseignants, statistiques et accès sécurisés selon les profils utilisateurs.",
     image: "/images/projets/ape/c1.webp",
     stack: ["Laravel", "React", "Tailwind CSS", "MySQL"],
     highlights: [
@@ -149,7 +150,7 @@ export function getProjectBySlug(slug: string): Project | undefined {
 /** Les 3 premiers projets mis en avant (section « Quelques projets récents » de l'accueil). */
 export const featuredProjects = projects.filter((project) => project.featured).slice(0, 3);
 
-/** Nombre de projets réels (hors démonstrations). */
+/** Nombre de projets aboutis (hors démonstrations). */
 export const realizedProjectsCount = projects.filter((project) => !project.isDemo).length;
 
 /** Catégories uniques, dans l'ordre d'apparition. */
@@ -187,7 +188,7 @@ export function formatProjectYear({ start, end }: ProjectPeriod) {
   return startYear === endYear ? startYear : `${startYear} – ${endYear}`;
 }
 
-/** Projets du plus récent au plus ancien (fin de période, puis début), pour la section Expérience du CV. */
+/** Projets du plus récent au plus ancien (fin de période, puis début), pour la section Projets personnels du CV. */
 export const projectsByDate = [...projects].sort(
   (a, b) =>
     (b.period.end ?? b.period.start).localeCompare(a.period.end ?? a.period.start) ||
@@ -210,7 +211,7 @@ export const projectDetail = {
   allProjects: "Tous les projets",
   sourceCode: "Code source",
   info: {
-    client: "Client / type",
+    projectType: "Type de projet",
     year: "Année",
     role: "Mon rôle",
     gallery: "Galerie",

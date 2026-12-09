@@ -15,7 +15,7 @@ import {
   experience,
   hobbies,
   languages,
-  otherProjects,
+  personalProjects,
   qualities,
   skills,
   type CvSection,
@@ -112,12 +112,37 @@ export default function CurriculumVitaePage() {
         </div>
 
         <div className="mb-8">
-          <Card section={otherProjects}>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {otherProjects.items.map((project) => (
+          <Card section={personalProjects}>
+            <h3 className="mt-8 text-lg font-bold text-ink">{personalProjects.siteProjects.title}</h3>
+            <ul className="mt-4 grid gap-4 md:grid-cols-2">
+              {personalProjects.siteProjects.items.map((project) => (
+                <li
+                  key={project.href}
+                  className="flex flex-col rounded-2xl border border-slate-100 bg-surface p-4 transition hover:bg-white hover:shadow-sm sm:p-5"
+                >
+                  <h4 className="text-base font-bold leading-7 text-ink sm:text-lg">{project.title}</h4>
+                  <p className="mt-1 text-sm font-bold text-primary">{project.period}</p>
+                  <p className="mt-1 text-sm italic text-slate-500">{project.category}</p>
+                  <p className="mt-3 text-sm leading-7 text-slate-600">{project.description}</p>
+                  <TechList stack={project.stack} />
+                  <Link
+                    href={project.href}
+                    className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-bold text-primary transition hover:gap-3"
+                  >
+                    {personalProjects.viewProject}
+                    <span className="sr-only"> : {project.title}</span>
+                    <Icon name="arrowRight" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <h3 className="mt-10 text-lg font-bold text-ink">{personalProjects.otherProjects.title}</h3>
+            <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {personalProjects.otherProjects.items.map((project) => (
                 <li key={project.title} className="rounded-2xl border border-slate-100 bg-surface p-4 sm:p-5">
                   <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-base font-bold leading-7 text-ink">{project.title}</h3>
+                    <h4 className="text-base font-bold leading-7 text-ink">{project.title}</h4>
                     <span className="shrink-0 rounded-full bg-blue-50 px-3 py-1 text-sm font-bold text-primary">
                       {project.year}
                     </span>
@@ -125,13 +150,7 @@ export default function CurriculumVitaePage() {
                   {project.description && (
                     <p className="mt-1 text-sm italic text-slate-500">{project.description}</p>
                   )}
-                  <ul aria-label="Technologies" className="mt-3 flex flex-wrap gap-2">
-                    {project.stack.map((tech) => (
-                      <li key={tech}>
-                        <Badge variant="tech">{tech}</Badge>
-                      </li>
-                    ))}
-                  </ul>
+                  <TechList stack={project.stack} />
                 </li>
               ))}
             </ul>
@@ -252,20 +271,23 @@ function Timeline({ icon, entries }: { icon: IconName; entries: TimelineEntry[] 
                 ))}
               </ul>
             )}
-            {entry.link && (
-              <Link
-                href={entry.link.href}
-                className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-primary transition hover:gap-3"
-              >
-                {entry.link.label}
-                <span className="sr-only"> : {entry.title}</span>
-                <Icon name="arrowRight" />
-              </Link>
-            )}
           </div>
         </li>
       ))}
     </ol>
+  );
+}
+
+/** Technologies d'un projet personnel. */
+function TechList({ stack }: { stack: string[] }) {
+  return (
+    <ul aria-label="Technologies" className="mt-3 flex flex-wrap gap-2">
+      {stack.map((tech) => (
+        <li key={tech}>
+          <Badge variant="tech">{tech}</Badge>
+        </li>
+      ))}
+    </ul>
   );
 }
 
