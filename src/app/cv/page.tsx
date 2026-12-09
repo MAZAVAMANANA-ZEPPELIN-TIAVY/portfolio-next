@@ -15,6 +15,7 @@ import {
   experience,
   hobbies,
   languages,
+  otherProjects,
   qualities,
   skills,
   type CvSection,
@@ -107,6 +108,33 @@ export default function CurriculumVitaePage() {
           </Card>
           <Card section={experience}>
             <Timeline icon={experience.icon} entries={experience.entries} />
+          </Card>
+        </div>
+
+        <div className="mb-8">
+          <Card section={otherProjects}>
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {otherProjects.items.map((project) => (
+                <li key={project.title} className="rounded-2xl border border-slate-100 bg-surface p-4 sm:p-5">
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="text-base font-bold leading-7 text-ink">{project.title}</h3>
+                    <span className="shrink-0 rounded-full bg-blue-50 px-3 py-1 text-sm font-bold text-primary">
+                      {project.year}
+                    </span>
+                  </div>
+                  {project.description && (
+                    <p className="mt-1 text-sm italic text-slate-500">{project.description}</p>
+                  )}
+                  <ul aria-label="Technologies" className="mt-3 flex flex-wrap gap-2">
+                    {project.stack.map((tech) => (
+                      <li key={tech}>
+                        <Badge variant="tech">{tech}</Badge>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
           </Card>
         </div>
 
@@ -217,6 +245,13 @@ function Timeline({ icon, entries }: { icon: IconName; entries: TimelineEntry[] 
             <p className="mt-1 text-sm font-bold text-primary">{entry.period}</p>
             {entry.place && <p className="mt-1 text-sm italic text-slate-500">{entry.place}</p>}
             {entry.description && <p className="mt-3 text-sm leading-7 text-slate-600">{entry.description}</p>}
+            {entry.points && (
+              <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-7 text-slate-600 marker:text-primary">
+                {entry.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            )}
             {entry.link && (
               <Link
                 href={entry.link.href}

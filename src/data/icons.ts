@@ -47,6 +47,7 @@ export type IconName =
   | "plane"
   | "html5"
   | "css3"
+  | "javascript"
   | "react"
   | "nextjs"
   | "php"

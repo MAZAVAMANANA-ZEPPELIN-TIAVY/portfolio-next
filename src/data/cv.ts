@@ -42,6 +42,8 @@ export type TimelineEntry = {
   /** Établissement ou contexte, affiché seulement s'il est rempli. */
   place?: string;
   description?: string;
+  /** Liste à puces affichée sous la description. */
+  points?: string[];
   /** Lien interne affiché sous la description (page d'un projet). */
   link?: { href: string; label: string };
 };
@@ -93,12 +95,37 @@ export const experience: CvSection & { entries: TimelineEntry[] } = {
   entries: [
     ...projectEntries,
     {
-      title: "Développeur web stagiaire – MADA-Digital",
+      title: "Développeur web (stagiaire)",
       period: "Août 2024 – Décembre 2024",
-      place: "MADA-Digital",
-      description:
-        "Travail en équipe agile et participation au développement d’une application de gestion des salariés avec Laravel, Bootstrap et JavaScript.",
+      place: "MADA-Digital — Antsiranana",
+      points: [
+        "Développement d’une application de gestion du personnel avec Laravel, Bootstrap et JavaScript.",
+        "Travail en équipe selon la méthode Agile (Scrum), participation aux sprints et aux revues.",
+      ],
     },
+  ],
+};
+
+/** Projet du CV PDF sans page détail sur le site. */
+export type OtherProject = {
+  title: string;
+  year: string;
+  stack: string[];
+  description?: string;
+};
+
+export const otherProjects: CvSection & { items: OtherProject[] } = {
+  id: "autres-projets",
+  icon: "folderOpen",
+  title: "Autres projets",
+  subtitle: "Projets personnels",
+  // Ordre et contenu du CV PDF, du plus récent au plus ancien.
+  items: [
+    { title: "TransColis", year: "2026", stack: ["Laravel", "React"], description: "Gestion de messagerie" },
+    { title: "Gestion d’hôpital", year: "2023", stack: ["HTML", "CSS", "PHP", "JavaScript", "WampServer"] },
+    { title: "Chat en temps réel", year: "2023", stack: ["HTML", "CSS", "PHP", "JavaScript", "WampServer"] },
+    { title: "Notes scolaires", year: "2022", stack: ["HTML", "CSS", "PHP", "WampServer"] },
+    { title: "Gestion des inscriptions", year: "2022", stack: ["JDBC (Java)", "MongoDB", "NetBeans"] },
   ],
 };
 
@@ -123,6 +150,7 @@ export const skills: CvSection & { blocks: SkillBlock[] } = {
       badges: [
         { name: "HTML", icon: "html5" },
         { name: "CSS", icon: "css3" },
+        { name: "JavaScript", icon: "javascript" },
         { name: "Tailwind CSS" },
         { name: "React", icon: "react" },
         { name: "Next.js", icon: "nextjs" },
@@ -135,7 +163,13 @@ export const skills: CvSection & { blocks: SkillBlock[] } = {
     {
       title: "Backend & base de données",
       icon: "database",
-      badges: [{ name: "SQL" }, { name: "MySQL" }, { name: "Merise" }, { name: "Modélisation MCD / MLD" }],
+      badges: [
+        { name: "SQL" },
+        { name: "MySQL" },
+        { name: "API REST" },
+        { name: "Merise" },
+        { name: "Modélisation MCD / MLD" },
+      ],
     },
     {
       title: "JDBC / Développement Java",
@@ -170,7 +204,7 @@ export const languages: CvSection & { items: { label: string; level: string; pro
   title: "Langues",
   subtitle: "Niveaux linguistiques",
   items: [
-    { label: "Malagasy", level: "Courant", progress: 100 },
+    { label: "Malagasy", level: "Natif", progress: 100 },
     { label: "Français", level: "Courant", progress: 85 },
     { label: "Anglais", level: "Débutant", progress: 35 },
   ],
@@ -193,8 +227,17 @@ export const qualities: CvSection & { items: string[] } = {
   icon: "checkCircle",
   title: "Qualités",
   subtitle: "Points forts professionnels",
-  items: ["Motivé et rigoureux", "Capacité d’apprentissage", "Travail en équipe", "Sens du détail"],
+  // Soft skills du CV PDF.
+  items: ["Rigueur et approche structurée", "Curiosité, veille technologique", "Travail en équipe (Agile)"],
 };
 
-/** Ordre de la navigation par ancres (D11). */
-export const cvSections: CvSection[] = [education, experience, skills, languages, hobbies, qualities];
+/** Ordre de la navigation par ancres (D11) = ordre d'affichage. */
+export const cvSections: CvSection[] = [
+  education,
+  experience,
+  otherProjects,
+  skills,
+  languages,
+  hobbies,
+  qualities,
+];

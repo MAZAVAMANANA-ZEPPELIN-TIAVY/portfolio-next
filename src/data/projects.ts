@@ -98,7 +98,7 @@ export const projects: Project[] = [
     description:
       "AutoLoc est une plateforme de location de voitures destinée aux clients de Nosy Be. Le site présente les véhicules disponibles, leurs catégories et leurs tarifs, tout en mettant en avant la fiabilité du service. Un parcours clair permet au visiteur de consulter l’offre, demander des informations et préparer rapidement sa réservation.",
     image: "/images/projets/autoloc/c1.webp",
-    stack: ["Laravel", "React", "Tailwind CSS", "MySQL"],
+    stack: ["Laravel", "Inertia", "React", "Tailwind CSS", "MySQL"],
     highlights: [
       "Catalogue responsive des véhicules",
       "Présentation des tarifs et disponibilités",
