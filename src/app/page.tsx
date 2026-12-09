@@ -118,9 +118,10 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="absolute -left-4 top-6 rounded-2xl border border-white/10 bg-slate-900/90 p-3 shadow-xl backdrop-blur sm:-left-10 sm:top-8 sm:p-4">
-              <p className="text-xl font-black text-white sm:text-2xl">{projects.length}</p>
-              <p className="mt-1 text-xs font-semibold text-slate-400">{hero.projectsBadgeLabel}</p>
+            {/* Sous sm : pastille d'une ligne au-dessus du coin du cadre, pour ne pas recouvrir le visage. */}
+            <div className="absolute -left-2 -top-4 flex items-baseline gap-1.5 rounded-full border border-white/10 bg-slate-900/90 px-3 py-1.5 shadow-xl backdrop-blur sm:-left-10 sm:top-8 sm:block sm:rounded-2xl sm:p-4">
+              <p className="text-sm font-black text-white sm:text-2xl">{projects.length}</p>
+              <p className="text-xs font-semibold text-slate-400 sm:mt-1">{hero.projectsBadgeLabel}</p>
             </div>
 
             <div className="absolute -bottom-5 -right-4 rounded-2xl border border-white/10 bg-white p-3 text-ink shadow-2xl sm:-right-6 sm:p-4">
